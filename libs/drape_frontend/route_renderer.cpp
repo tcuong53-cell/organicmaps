@@ -730,6 +730,12 @@ void RouteRenderer::Clear()
   m_distanceFromBegin = kInvalidDistance;
 }
 
+void RouteRenderer::RemoveAlternativeSubroutes()
+{
+  // Use m_alphaMul < 1 attribute to avoid extra tracking on client side.
+  base::EraseIf(m_subroutes, [](SubrouteInfo const & info) { return info.m_subroute->m_alphaMul < 1.0f; });
+}
+
 void RouteRenderer::ClearContextDependentResources()
 {
   // Here we clear only context-dependent part of subroute data.
